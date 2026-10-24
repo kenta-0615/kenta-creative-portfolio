@@ -274,3 +274,22 @@ footer { min-height:90vh; padding:clamp(80px,11vw,150px) clamp(22px,5vw,76px) 40
 @media(max-width:1180px){.portfolio-home .intro-grid{grid-template-columns:1fr;gap:38px}.portfolio-home .intro-note{max-width:680px}.portfolio-home .hero-ja{max-width:980px!important}}
 @media(max-width:760px){.portfolio-home .site-header{height:66px}.portfolio-home .site-header nav{background:rgba(17,17,15,.98);border-bottom:1px solid rgba(255,255,255,.12)}.portfolio-home .menu-button{color:#fff}.portfolio-home .intro{padding-top:58px}.portfolio-home .intro-grid{margin-top:55px}.portfolio-home .hero-ja{font-size:clamp(43px,12vw,74px)!important;line-height:1.08!important;letter-spacing:-.05em!important}.portfolio-home .intro-note>p{font-size:14px}.portfolio-home .stats div{border-color:rgba(255,255,255,.14)}.portfolio-home .form-shell{box-shadow:8px 8px 0 var(--chic-gold)}.portfolio-home .interactive-card{min-height:620px}}
 @media(max-width:480px){.portfolio-home .hero-ja br{display:none}.portfolio-home .hero-ja{font-size:12vw!important;line-height:1.13!important}.portfolio-home .eyebrow{letter-spacing:.14em}.portfolio-home footer{min-height:68vh}}
+
+/* FOUNDATION PASS — purpose, hierarchy, alignment, accessibility */
+.portfolio-home .skip-link{position:fixed;z-index:200;top:8px;left:8px;transform:translateY(-150%);padding:12px 16px;background:#fff;color:#111;border:2px solid #111;font-weight:800;text-decoration:none}
+.portfolio-home .skip-link:focus{transform:translateY(0)}
+.portfolio-home #main-content{display:contents}
+.portfolio-home .hero-assurance{display:flex;align-items:center;gap:8px!important;margin:18px 0 0!important;color:#9f9a90!important;font-size:12px!important;line-height:1.6!important}
+.portfolio-home .foundation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(50px,7vw,90px) 0 0;border-top:1px solid var(--chic-line);border-left:1px solid var(--chic-line)}
+.portfolio-home .foundation-grid article{min-height:255px;padding:clamp(24px,3vw,42px);border-right:1px solid var(--chic-line);border-bottom:1px solid var(--chic-line);background:transparent}
+.portfolio-home .foundation-grid span{color:#8c7657;font-size:11px;font-weight:800;letter-spacing:.14em}
+.portfolio-home .foundation-grid h3{margin:55px 0 18px;font-family:Georgia,"Noto Serif JP",serif;font-size:clamp(22px,2vw,31px);font-weight:400;letter-spacing:-.035em}
+.portfolio-home .foundation-grid p{margin:0;color:#615d55;font-size:13px;line-height:1.85}
+.portfolio-home .works-guide{max-width:660px;margin:-28px 0 50px;color:#68635a;line-height:1.85}
+.portfolio-home .industry-row:focus-visible,.portfolio-home a:focus-visible,.portfolio-home button:focus-visible{outline:3px solid var(--chic-gold);outline-offset:4px}
+.portfolio-home .footer-nav{display:grid;grid-template-columns:repeat(5,max-content);gap:12px 32px!important;align-items:center;margin:0 0 42px;padding:26px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+.portfolio-home .footer-nav a{padding:6px 0;border:0;font-size:12px;font-weight:700;color:#b8b2a8;text-decoration:none}
+.portfolio-home .footer-nav a:hover{color:#fff}
+.portfolio-home footer .back-to-top{margin-top:auto}
+@media(max-width:1000px){.portfolio-home .foundation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-home .footer-nav{grid-template-columns:repeat(3,max-content)}}
+@media(max-width:640px){.portfolio-home .site-header nav a{min-height:44px;display:flex;align-items:center}.portfolio-home .menu-button{min-width:44px;min-height:44px}.portfolio-home .foundation-grid{grid-template-columns:1fr}.portfolio-home .foundation-grid article{min-height:auto}.portfolio-home .foundation-grid h3{margin-top:32px}.portfolio-home .works-guide{margin-top:-16px;margin-bottom:34px}.portfolio-home .industry-row{min-height:72px}.portfolio-home .footer-nav{grid-template-columns:1fr 1fr;width:100%;gap:10px 24px!important}.portfolio-home .footer-nav a{min-height:44px;align-items:center}.portfolio-home footer .back-to-top{margin-top:20px}}
