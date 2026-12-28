@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "check": "pnpm typecheck && pnpm test && pnpm lint",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 migrations apply site-creator-d1 --local --config scripts/local-d1.json --persist-to .wrangler/state"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

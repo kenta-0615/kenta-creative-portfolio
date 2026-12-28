@@ -3,3 +3,6 @@
 @media(max-width:600px){.header nav a:first-child{display:none}.intro{grid-template-columns:1fr}.times{grid-template-columns:repeat(2,1fr)}.featureGrid{grid-template-columns:1fr}.footer{flex-direction:column;gap:10px}}
 
 .legend{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 18px;margin:-10px 0 18px;color:#62594e;font-size:12px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend b{font-size:16px}.legend b[data-status=available]{color:#26724b}.legend b[data-status=limited]{color:#a06117}.legend b[data-status=full]{color:#a3453d}.calendar{--cell-size:clamp(44px,4vw,56px)}.dayStatus{font-size:13px!important;font-weight:900;line-height:.8;opacity:1!important}.dayStatus[data-status=available]{color:#26724b}.dayStatus[data-status=limited]{color:#a06117}.dayStatus[data-status=full]{color:#a3453d}.calendar :global(button[data-selected-single=true]) .dayStatus{color:#fff}.slotCount{display:block;margin-top:8px;color:#d8c6b3;font-size:12px}.timeButton:disabled{opacity:.28!important;text-decoration:line-through}.timeButton:disabled:hover{background:transparent!important;color:#fff!important;border-color:#766c60!important}
+
+.calendarPlaceholder{min-height:320px}
+@media(max-width:600px){.panel{padding-inline:12px}.calendar{--cell-size:min(44px,calc((100vw - 66px)/7))}}

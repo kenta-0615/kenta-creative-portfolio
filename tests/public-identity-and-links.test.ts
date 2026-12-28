@@ -37,46 +37,48 @@ test("metadata and structured data publish the Kenty identity", () => {
   assert.match(layout, /kenty-creative-portfolio\.ka-k-miwa\.chatgpt\.site/);
 });
 
-test("portfolio mockup calls to action lead to the contact form", () => {
-  const page = readFileSync(resolve(root, "app/page.tsx"), "utf8");
-  assert.ok((page.match(/href="#contact"/g) ?? []).length >= 2);
+const home = readFileSync(resolve(root, "components/templates/home-template.tsx"), "utf8");
+const globals = readFileSync(resolve(root, "app/globals.css"), "utf8");
+const ownPages = [
+  "components/templates/home-template.tsx",
+  "components/templates/services-template.tsx",
+  "app/works/page.tsx",
+  "app/works/[slug]/page.tsx",
+  "app/services/[slug]/page.tsx",
+  "app/privacy/page.tsx",
+];
+
+test("every own page can reach the contact form with the same wording", () => {
+  const header = readFileSync(resolve(root, "components/organisms/site-header.tsx"), "utf8");
+  const cta = readFileSync(resolve(root, "components/organisms/contact-cta.tsx"), "utf8");
+  assert.match(header, /href="\/#contact"/);
+  assert.match(cta, /href="\/#contact">無料で案件相談する</);
+  assert.match(home, /href="#contact">無料で案件相談する</);
+  assert.match(home, /id="contact"/);
+  assert.match(home, /<InquiryForm \/>/);
 });
 
-test("desktop narrative headings avoid forced line breaks", () => {
-  const page = readFileSync(resolve(root, "app/page.tsx"), "utf8");
-  const css = readFileSync(resolve(root, "app/globals.css"), "utf8");
-  assert.match(page, /<SectionHeading number="03" label="DESIGN PROCESS" light>意図を、形にする。<\/SectionHeading>/);
-  assert.match(page, /<SectionHeading number="04" label="SEO & QUALITY">検索にも、人にも、正しく伝わる。<\/SectionHeading>/);
-  assert.match(page, /<SectionHeading number="05" label="FRONTEND" light>デザインを、動く品質へ。<\/SectionHeading>/);
-  assert.match(css, /\.section-title h2[^}]*text-wrap:balance/);
+test("own pages share one shell and demo pages stay outside it", () => {
+  for (const file of ownPages) assert.match(readFileSync(resolve(root, file), "utf8"), /<SiteShell /, file);
+  for (const file of ["izakaya-home", "izakaya-reservation", "izakaya-admin", "vtuber-shop", "react-native-portfolio"]) {
+    assert.doesNotMatch(readFileSync(resolve(root, `components/templates/${file}-template.tsx`), "utf8"), /SiteShell/, file);
+  }
 });
 
-test("all major sections use the same numbered heading component", () => {
-  const page = readFileSync(resolve(root, "app/page.tsx"), "utf8");
-  const headings = page.match(/<SectionHeading number="0[1-8]"/g) ?? [];
-  assert.equal(headings.length, 8);
-  for (const number of ["01", "02", "03", "04", "05", "06", "07", "08"]) {
-    assert.match(page, new RegExp(`<SectionHeading number="${number}"`));
+test("global styles do not leak page design into the demos", () => {
+  assert.doesNotMatch(globals, /^\s*(?:footer|header|nav|section|h[1-6]|p)\b[^{]*\{/m);
+  assert.match(globals, /\.site :where\(h1, h2, h3\) \{[^}]*text-wrap: balance/);
+});
+
+test("own pages take their colours from the shared tokens", () => {
+  for (const file of ["app/home.module.css", "app/info.module.css", "components/organisms/site-chrome.module.css"]) {
+    const colours = readFileSync(resolve(root, file), "utf8").match(/#[0-9a-f]{3,8}\b/gi) ?? [];
+    assert.deepEqual(colours.filter((colour) => colour !== "#fff"), [], file);
   }
 });
 
 test("home page communicates commercial frontend experience and clear inquiry paths", () => {
-  const page = readFileSync(resolve(root, "app/page.tsx"), "utf8");
-  assert.match(page, /React・TypeScript<br\/>実務3年/);
-  assert.match(page, /HP・LP制作<br\/>1年7か月/);
-  assert.match(page, /無料で案件相談する/);
-  assert.match(page, /料金・制作条件を見る/);
-});
-
-test("section headings and supporting copy share a left alignment across breakpoints", () => {
-  const page = readFileSync(resolve(root, "app/page.tsx"), "utf8");
-  const css = readFileSync(resolve(root, "app/globals.css"), "utf8");
-  assert.match(css, /\.section-title \{[^}]*grid-template-columns:1fr[^}]*text-align:left/);
-  assert.match(css, /\.process-intro \{[^}]*justify-content:flex-start/);
-  assert.match(page, /className="deliverable-copy"/);
-  assert.match(page, /<small>01 \/ HOMEPAGE<\/small>/);
-  assert.match(page, /<small>02 \/ LANDING PAGE<\/small>/);
-  assert.match(page, /<small>03 \/ DISPLAY AD<\/small>/);
-  assert.match(css, /\.deliverable-copy \{[^}]*max-width:680px/);
-  assert.match(css, /\.deliverable-head \{[^}]*display:block/);
+  assert.match(home, /\["React・TypeScriptの実務", "3年"\]/);
+  assert.match(home, /\["制作会社でのHP・LP制作", "1年7か月"\]/);
+  assert.match(home, /料金・制作条件を見る/);
 });

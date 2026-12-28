@@ -1,0 +1,23 @@
+.form { display: grid; gap: 26px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 24px; }
+.form label:not(.consent) { display: grid; align-content: start; gap: 8px; font-size: 15px; font-weight: 700; }
+.form em { margin-left: 8px; color: var(--pencil-ink); font-size: 13px; font-style: normal; font-weight: 700; }
+.form [data-slot="native-select-wrapper"] { width: 100%; }
+.form [data-slot="input"], .form [data-slot="textarea"], .form [data-slot="native-select"] { height: 52px; padding: 0 14px; border: 1px solid var(--ink-soft); border-radius: 0; background: #fff; color: var(--ink); font-size: 16px; font-weight: 400; box-shadow: none; }
+.form [data-slot="native-select"] { padding-right: 40px; }
+.form [data-slot="textarea"] { height: auto; min-height: 180px; padding-block: 12px; line-height: 1.7; resize: vertical; }
+.form [data-slot="input"]::placeholder, .form [data-slot="textarea"]::placeholder { color: #6b7b88; }
+.form [data-slot]:focus-visible { border-color: var(--ink); outline: 3px solid var(--pencil); outline-offset: 0; box-shadow: none; }
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.7; cursor: pointer; }
+.consent input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--ink); }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.error { margin: 0; padding: 14px 16px; border: 1px solid var(--error); color: var(--error); font-size: 15px; line-height: 1.7; }
+.submit, .success button { justify-self: start; min-height: 56px; padding: 0 36px; border: 0; background: var(--ink); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+.submit:hover, .success button:hover { background: var(--pencil-ink); }
+.submit:disabled { opacity: .6; cursor: progress; }
+.note { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
+.note a { text-underline-offset: 3px; }
+.success h3 { margin: 0 0 16px; font-size: 28px; line-height: 1.4; }
+.success p { max-width: 36em; margin: 0 0 32px; line-height: 1.9; }
+
+@media (max-width: 600px) { .row { grid-template-columns: 1fr; } .submit { width: 100%; } }

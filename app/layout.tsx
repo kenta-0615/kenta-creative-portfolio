@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ogImage } from "@/lib/page-metadata";
 import { Analytics } from "@/components/atoms/analytics";
 
 export const metadata: Metadata = {
@@ -17,9 +18,9 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     siteName: "KENTY CREATIVE",
     url: "/",
-    images: [{ url:"/og-kenty.svg", width:1200, height:630, alt:"KENTY CREATIVE Web制作・React／TypeScript開発" }],
+    images: [ogImage],
   },
-  twitter: { card: "summary_large_image", title: "KENTY CREATIVE｜Web制作・フロントエンド開発", description: "HP・LP・ECサイト制作とReact・TypeScript開発に対応。", images:["/og-kenty.svg"] },
+  twitter: { card: "summary_large_image", title: "KENTY CREATIVE｜Web制作・フロントエンド開発", description: "HP・LP・ECサイト制作とReact・TypeScript開発に対応。", images: [ogImage.url] },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   verification: {
