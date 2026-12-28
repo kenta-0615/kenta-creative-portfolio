@@ -31,5 +31,8 @@ button { font: inherit; }
 .site :where(h1, h2, h3) { font-feature-settings: "palt"; text-wrap: balance; word-break: auto-phrase; }
 .site :where(p) { text-wrap: pretty; }
 .site :where(main a) { text-decoration-line: underline; }
+.site main:focus { outline: none; }
+.skip-link { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 12px 18px; background: #fff; border: 2px solid var(--ink); font-weight: 700; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
 .site ::selection { background: var(--pencil); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }

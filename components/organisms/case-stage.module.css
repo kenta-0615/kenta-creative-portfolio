@@ -2,7 +2,7 @@
 
 .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-bottom: 16px; }
 .industries, .formats { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-.controls button { padding: 10px 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); font-size: 16px; cursor: pointer; }
+.controls button { min-width: 32px; min-height: 44px; padding: 10px 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); font-size: 16px; cursor: pointer; }
 .controls button:hover { color: var(--ink); border-color: var(--pencil); }
 .controls button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-color: var(--ink); }
 

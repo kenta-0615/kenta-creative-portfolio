@@ -8,6 +8,7 @@
 .form [data-slot="textarea"] { height: auto; min-height: 180px; padding-block: 12px; line-height: 1.7; resize: vertical; }
 .form [data-slot="input"]::placeholder, .form [data-slot="textarea"]::placeholder { color: #6b7b88; }
 .form [data-slot]:focus-visible { border-color: var(--ink); outline: 3px solid var(--pencil); outline-offset: 0; box-shadow: none; }
+.form small { color: var(--ink-soft); font-size: 14px; font-weight: 400; }
 .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.7; cursor: pointer; }
 .consent input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--ink); }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

@@ -6,7 +6,9 @@
 .contact:hover { background: var(--pencil-ink); }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding: 36px var(--gutter); border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 14px; }
 .footer p { margin: 0; }
-.footer nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.footer nav a { padding: 11px 0; }
+.footer { align-items: center; }
 
 @media (max-width: 700px) {
   .header { position: static; flex-wrap: wrap; gap: 0 16px; padding-top: 14px; }
