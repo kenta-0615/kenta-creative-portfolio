@@ -8,6 +8,13 @@
       "when": 1789446433092,
       "tag": "0000_opposite_gorgon",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1791124015000,
+      "tag": "0001_acquisition_fields",
+      "breakpoints": true
     }
   ]
 }

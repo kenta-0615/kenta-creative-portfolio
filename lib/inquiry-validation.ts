@@ -2,6 +2,8 @@ export const inquiryStatuses = ["new", "replied", "hearing", "proposal", "contra
 export type InquiryStatus = (typeof inquiryStatuses)[number];
 export const INQUIRY_MESSAGE_MIN_LENGTH = 3;
 
+const MIN_FORM_ELAPSED_MS = 2500;
+
 export type InquiryInput = {
   name: string; company: string; email: string; clientType: string; projectType: string;
   budget: string; schedule: string; referenceUrl: string; message: string;
@@ -15,8 +17,11 @@ export function validateInquiryPayload(payload: unknown):
   const value = (key:string) => typeof body[key] === "string" ? body[key].trim() : "";
   const website = value("website");
   if (website) return { success:false, error:"", spam:true };
-  const startedAt = Number(body.startedAt);
-  if (!Number.isFinite(startedAt) || Date.now() - startedAt < 2500) return { success:false, error:"", spam:true };
+  // 端末とサーバーの時計は一致しないため、ブラウザ内で測った経過時間だけを使う。
+  // 正規の利用者を取りこぼさないよう、時間だけを理由に黙って破棄しない。
+  const elapsedMs = body.elapsedMs;
+  if (typeof elapsedMs !== "number" || !Number.isFinite(elapsedMs)) return { success:false, error:"送信情報を確認できません。入力内容を控えてからページを再読み込みしてください" };
+  if (elapsedMs < MIN_FORM_ELAPSED_MS) return { success:false, error:"送信の間隔が短すぎます。数秒待ってからもう一度送信してください" };
   const name=value("name"), email=value("email"), clientType=value("clientType"), projectType=value("projectType"), message=value("message"), referenceUrl=value("referenceUrl");
   if (!name) return { success:false, error:"お名前を入力してください" };
   if (!email) return { success:false, error:"メールアドレスを入力してください" };

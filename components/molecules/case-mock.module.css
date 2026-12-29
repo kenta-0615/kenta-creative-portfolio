@@ -1,0 +1,176 @@
+/* 1em = 作例の幅の1%。文字も余白もemで組み、どの大きさでも同じ構図にする。 */
+.mock {
+  --m-body: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --m-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --m-poster: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+  font: 500 1cqw/1.5 var(--m-body);
+  background: var(--m-surface); color: var(--m-ink);
+}
+.mock p { margin: 0; }
+.mock i { font-style: normal; }
+.headline span { display: block; white-space: nowrap; }
+.cta { display: inline-block; width: max-content; padding: .85em 1.6em; background: var(--m-primary); color: var(--m-on-primary); font-weight: 700; line-height: 1.3; }
+
+/* ビジュアル */
+.visual { overflow: hidden; }
+.homepage .visual[data-kind="photo"]::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 11em; background: linear-gradient(rgb(0 0 0 / .55), transparent); }
+.visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.visual[data-kind="chart"] { display: flex; align-items: flex-end; gap: 4%; }
+.visual[data-kind="chart"] i { flex: 1; height: var(--h); background: color-mix(in srgb, var(--m-primary) 26%, var(--m-surface)); }
+.visual[data-kind="chart"] i:nth-child(4), .visual[data-kind="chart"] i:nth-child(5) { background: var(--m-primary); }
+.visual[data-kind="week"] { display: grid; grid-template-columns: repeat(7, 1fr); }
+.visual[data-kind="week"] i { display: flex; align-items: flex-end; padding: .1em .12em; font-family: var(--m-poster); font-size: 6em; line-height: 1; color: var(--m-surface); background: var(--m-ink); }
+.visual[data-kind="week"] i:nth-child(3n + 2) { background: var(--m-primary); }
+.visual[data-kind="week"] i:nth-child(3n) { background: #2f7f6d; }
+
+/* HP */
+.homepage { position: absolute; inset: 0; }
+.homepage .visual { position: absolute; inset: 0; }
+.nav, .homepage .headline, .action { z-index: 2; }
+.nav { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 4em; height: 7em; }
+.nav b { font-size: 1.7em; letter-spacing: .06em; }
+.nav span { display: flex; gap: 2.4em; font-size: 1.15em; }
+.homepage .headline { position: absolute; }
+.action { position: absolute; display: grid; justify-items: start; gap: 1.6em; max-width: 32em; }
+.action p { font-size: 1.35em; line-height: 1.8; }
+.action .cta { font-size: 1.35em; }
+.action small { font-size: 1.15em; }
+
+[data-industry="beauty"] .homepage .headline { left: 1em; top: 36%; font: 400 4em/1.55 var(--m-serif); }
+[data-industry="beauty"] .action { left: 4em; bottom: 4.5em; }
+[data-industry="food"] .homepage .visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(37 19 15 / .92) 12%, transparent 52%), linear-gradient(270deg, rgb(37 19 15 / .8), transparent 40%); }
+[data-industry="food"] .homepage .headline { right: 1.1em; top: 1.9em; font: 500 4.6em/1.5 var(--m-serif); letter-spacing: .08em; writing-mode: vertical-rl; }
+[data-industry="food"] .homepage .headline span + span { padding-top: 1.6em; }
+[data-industry="food"] .action { left: 4em; bottom: 4.5em; }
+[data-industry="fashion"] .homepage .headline { right: .28em; top: .82em; font: 400 9.8em/1 var(--m-poster); }
+[data-industry="fashion"] .action { right: 3.6em; bottom: 4em; width: 27em; }
+[data-industry="fashion"] .homepage .nav b { color: #fff; }
+[data-industry="fashion"] .action p { font-weight: 700; }
+[data-industry="energy"] .homepage .visual { inset: 13em 5em 6em 54em; }
+[data-industry="energy"] .homepage .headline { left: 1.05em; top: 2.9em; font-size: 4.5em; font-weight: 800; line-height: 1.4; }
+[data-industry="energy"] .action { left: 4.6em; bottom: 6em; }
+[data-industry="energy"] .homepage .cta { border-radius: 10em; }
+[data-industry="campaign"] .homepage .visual { inset: auto 0 0; height: 17em; }
+[data-industry="campaign"] .homepage .headline { left: .35em; top: .72em; font: 400 11em/1 var(--m-poster); }
+[data-industry="campaign"] .action { right: 4em; top: 9.4em; width: 25em; }
+
+/* LP */
+.landing { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 23em); justify-content: center; gap: 5em; padding-top: 4.5em; background: color-mix(in srgb, var(--m-surface) 82%, var(--m-ink)); }
+.screen { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1em; padding: 2.2em; background: var(--m-surface); overflow: hidden; }
+.screen:nth-child(1) { padding-top: 0; }
+.screen:nth-child(2) { margin-top: 3em; }
+.screen:nth-child(3) { margin-top: 6em; }
+.screen .visual { flex: none; width: 23em; height: 25em; margin: 0 -2.2em .6em; }
+.screen .visual[data-kind="chart"] { width: 18.6em; height: 20em; margin: 3em 0 1em; }
+.screen .visual[data-kind="week"] i { font-size: 2.4em; }
+.screen .headline { font-size: 2.05em; font-weight: 700; line-height: 1.45; }
+.screen > b, .closing b { font-size: 1.7em; }
+.screen p { font-size: 1.15em; line-height: 1.8; }
+.screen .headline + .cta { font-size: 1.25em; }
+.rows { display: grid; gap: .8em; width: 100%; }
+.rows i { height: 5.4em; background: color-mix(in srgb, var(--m-ink) 12%, transparent); }
+.rows i:first-child { background: color-mix(in srgb, var(--m-primary) 60%, var(--m-surface)); }
+.closing { display: grid; justify-items: start; gap: 1em; width: 23em; margin: auto -2.2em 0; padding: 2.4em 2.2em 4em; background: color-mix(in srgb, var(--m-ink) 9%, var(--m-surface)); }
+[data-industry="beauty"] .screen .headline, [data-industry="food"] .screen .headline { font-family: var(--m-serif); font-weight: 500; }
+[data-industry="fashion"] .screen .headline, [data-industry="campaign"] .screen .headline { font-family: var(--m-poster); font-weight: 400; font-size: 3.3em; line-height: 1.02; }
+[data-industry="beauty"] .screen .visual img { object-position: 82% 50%; }
+[data-industry="fashion"] .screen .visual img { object-position: 22% 50%; }
+
+/* バナー */
+.banners { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4em; background: color-mix(in srgb, var(--m-surface) 82%, var(--m-ink)); }
+.banners > div { position: relative; flex: none; height: 32em; overflow: hidden; background: var(--m-surface); }
+.banners > [data-size="wide"] { width: 56em; }
+.banners > [data-size="square"] { width: 32em; }
+.banners .visual { position: absolute; inset: 0; }
+.bannerCopy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .9em; padding: 0 3em; }
+.bannerCopy small { font-size: 1.3em; font-weight: 700; letter-spacing: .05em; }
+.bannerCopy p:not(.headline) { font-size: 1.6em; font-weight: 700; }
+.banners .headline { font-size: 4.3em; font-weight: 800; line-height: 1.22; }
+.banners .cta { margin-top: .5em; font-size: 1.3em; }
+.banners [data-size="square"] .headline { font-size: 3.3em; }
+[data-industry="beauty"] .banners .headline, [data-industry="food"] .banners .headline { font-family: var(--m-serif); font-weight: 500; }
+[data-industry="food"] .banners .visual, [data-industry="beauty"] .banners .visual { left: 40%; }
+[data-industry="food"] .banners .visual::after, [data-industry="beauty"] .banners .visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--m-surface), transparent 45%); }
+[data-industry="beauty"] .banners .visual img { object-position: 80% 50%; }
+[data-industry="beauty"] .banners [data-size="square"] .headline { font-size: 2.3em; }
+[data-industry="beauty"] .banners [data-size="square"] .visual { left: 46%; }
+[data-industry="fashion"] .bannerCopy { align-items: flex-end; }
+[data-industry="fashion"] .banners .headline { font: 400 7em/1 var(--m-poster); text-align: right; }
+[data-industry="fashion"] .banners [data-size="square"] .headline { font-size: 5em; }
+[data-industry="fashion"] .banners [data-size="square"] .visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgb(18 56 200 / .9) 30%, transparent); }
+[data-industry="energy"] .banners .visual { inset: 7em 3em 0 auto; width: 40%; }
+[data-industry="energy"] .banners [data-size="square"] .visual { inset: auto 0 0; width: 100%; height: 8em; opacity: .55; }
+[data-industry="energy"] .banners [data-size="square"] .bannerCopy { justify-content: flex-start; padding-top: 3em; }
+[data-industry="campaign"] .banners .visual { inset: auto 0 0; height: 8em; }
+[data-industry="campaign"] .banners .visual i { font-size: 3em; }
+[data-industry="campaign"] .banners .bannerCopy { padding-bottom: 8em; gap: .5em; }
+[data-industry="campaign"] .banners .headline { font-size: 3.4em; }
+[data-industry="campaign"] .banners [data-size="square"] .headline { font-size: 2.6em; }
+[data-industry="campaign"] .banners .cta { margin-top: .2em; }
+
+/* 設計図：配置と文字はそのまま、線だけで描く */
+.mock[data-wire] {
+  --m-primary: transparent; --m-on-primary: var(--pencil-ink); --m-ink: var(--pencil-ink); --m-surface: var(--pencil-tint);
+  background: var(--pencil-tint);
+}
+.mock[data-wire] .visual::before, .mock[data-wire] .visual::after { display: none !important; }
+.mock[data-wire] .visual img { visibility: hidden; }
+.mock[data-wire] .visual[data-kind="photo"] {
+  background:
+    linear-gradient(to top right, transparent calc(50% - .5px), var(--pencil) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(to bottom right, transparent calc(50% - .5px), var(--pencil) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+}
+.mock[data-wire] .visual i, .mock[data-wire] .rows i { background: transparent !important; color: var(--pencil-ink); outline: 1px solid var(--pencil); outline-offset: -1px; }
+.mock[data-wire] .nav { border-bottom: 1px solid var(--pencil); }
+.mock[data-wire] .nav b { color: inherit !important; }
+.mock[data-wire] .headline span, .mock[data-wire] .action p, .mock[data-wire] .screen p { outline: 1px dashed var(--pencil); }
+.mock[data-wire] .headline { color: var(--pencil-ink); }
+.mock[data-wire] .cta { outline: 1px solid var(--pencil-ink); outline-offset: -1px; }
+.mock[data-wire] .landing, .mock[data-wire] .banners { background: var(--pencil-tint); }
+.mock[data-wire] .screen, .mock[data-wire] .banners > div { background: #fff; outline: 1px solid var(--pencil); outline-offset: -1px; }
+.mock[data-wire] .closing { background: transparent; border-top: 1px solid var(--pencil); }
+
+/* 狭い画面では縦長の枠に組み替える */
+@container (max-width: 560px) {
+  .mock { font-size: 2.05cqw; }
+  .nav { padding: 0 2.4em; }
+  .nav span { display: none; }
+  .homepage .action { left: 2.4em; right: 2.4em; width: auto; max-width: none; bottom: 9.5em; top: auto; gap: 1em; }
+  [data-industry="beauty"] .homepage .headline { top: 7.5em; left: .65em; font-size: 3.5em; }
+  [data-industry="beauty"] .homepage .visual { inset: 0 0 54%; }
+  [data-industry="beauty"] .homepage .visual img { object-position: 80% 30%; }
+  [data-industry="food"] .homepage .action p { max-width: 21em; }
+  [data-industry="beauty"] .homepage .visual::after, [data-industry="food"] .homepage .visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--m-surface) 22%, transparent 72%); }
+  [data-industry="food"] .homepage .headline { right: .7em; font-size: 4em; }
+  [data-industry="fashion"] .homepage .headline { right: auto; left: .4em; top: 3.55em; font-size: 5.8em; }
+  [data-industry="fashion"] .homepage .visual { inset: 0 0 66%; }
+  [data-industry="fashion"] .homepage .visual img { object-position: 24% 40%; }
+  [data-industry="energy"] .homepage .visual { inset: 19em 2.4em 27em; }
+  [data-industry="energy"] .homepage .headline { left: .6em; top: 2.2em; font-size: 4em; }
+  [data-industry="campaign"] .homepage .visual { inset: 26em 0 auto; height: 10em; }
+  [data-industry="campaign"] .homepage .visual i { font-size: 3.4em; }
+  [data-industry="campaign"] .homepage .headline { left: .28em; top: 1em; font-size: 8.2em; }
+  .landing { grid-template-columns: repeat(2, 21em); gap: 2em; padding-top: 3em; }
+  .screen { padding-inline: 1.6em; }
+  .screen .visual { width: 21em; margin-inline: -1.6em; }
+  .screen .visual[data-kind="chart"] { width: 17.8em; }
+  .screen .headline { font-size: 1.85em; }
+  .screen:nth-child(3) { display: none; }
+  .banners { flex-direction: column; gap: 2.4em; }
+  .banners > div { height: 25em; }
+  .banners > [data-size="wide"] { width: 44em; }
+  .banners > [data-size="square"] { width: 25em; }
+  .banners .bannerCopy { gap: .5em; }
+  .banners .headline { font-size: 3.1em; }
+  .banners [data-size="square"] .headline, [data-industry="beauty"] .banners [data-size="square"] .headline { font-size: 2.3em; }
+  [data-industry="fashion"] .banners .headline { font-size: 5.2em; }
+  [data-industry="fashion"] .banners [data-size="square"] .headline { font-size: 4em; }
+  [data-industry="energy"] .banners [data-size="square"] .visual, [data-industry="campaign"] .banners .visual { height: 5em; }
+  [data-industry="energy"] .banners [data-size="square"] .bannerCopy { padding-top: 2.4em; }
+  [data-industry="campaign"] .banners .visual i { font-size: 2.2em; }
+  [data-industry="campaign"] .banners .bannerCopy { padding-bottom: 5em; gap: .3em; }
+  [data-industry="campaign"] .banners .headline { font-size: 2.3em; }
+  [data-industry="campaign"] .banners [data-size="square"] .headline { font-size: 1.9em; }
+  .banners [data-size="square"] .bannerCopy { padding: 0 2em; gap: .6em; }
+}

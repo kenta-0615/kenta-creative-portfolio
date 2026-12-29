@@ -1,0 +1,18 @@
+.header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 36px; min-height: 72px; padding: 0 var(--gutter); background: #fff; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.header nav { display: flex; gap: 32px; margin-left: auto; }
+.header nav a, .footer a { text-decoration: none; }
+.header nav a:hover, .footer a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--pencil); text-underline-offset: 8px; }
+.contact { padding: 10px 20px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
+.contact:hover { background: var(--pencil-ink); }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding: 36px var(--gutter); border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 14px; }
+.footer p { margin: 0; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.footer nav a { padding: 11px 0; }
+.footer { align-items: center; }
+
+@media (max-width: 700px) {
+  .header { position: static; flex-wrap: wrap; gap: 0 16px; padding-top: 14px; }
+  .header nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 12px; }
+  .header nav a { padding: 14px 0; }
+  .contact { margin-left: auto; }
+}

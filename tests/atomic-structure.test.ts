@@ -37,8 +37,8 @@ test("price typography includes separate qualifier and numeric styles", () => {
   const css = readFileSync(resolve(root, "app/info.module.css"), "utf8");
   assert.match(css, /\.priceQualifier/);
   assert.match(css, /\.priceAmount/);
-  assert.match(css, /font-variant-numeric:tabular-nums/);
-  assert.match(css, /white-space:nowrap/);
+  assert.match(css, /font-variant-numeric:\s*tabular-nums/);
+  assert.match(css, /white-space:\s*nowrap/);
 });
 
 test("interactive showcase routes delegate presentation to templates", () => {

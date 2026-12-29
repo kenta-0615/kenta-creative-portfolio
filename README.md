@@ -29,6 +29,7 @@
 4. `corepack enable` を実行し、`pnpm --version` が `11.25.0` であることを確認します。
 5. ターミナルで `pnpm install --frozen-lockfile` を実行します。
 6. 必要に応じて `.env.example` を複製し、`.env.local` を作成します。
+7. `pnpm db:migrate:local` を実行し、ローカルDBにテーブルを作成します。未実行の場合、問い合わせ送信と`/ops`はエラーになります。`drizzle/`にマイグレーションが追加されたときも、このコマンドを実行します（本番DBは変更しません）。
 
 ### 開発を開始する
 

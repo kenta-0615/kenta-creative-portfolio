@@ -1,5 +1,7 @@
 export const bookingTimeSlots = ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"] as const;
 
+const LIMITED_SLOT_COUNT = 2;
+
 export type BookingAvailability = "available" | "limited" | "full" | "closed";
 
 function startOfDay(date: Date) {
@@ -8,9 +10,8 @@ function startOfDay(date: Date) {
   return normalized;
 }
 
-export function getBookingAvailability(day: Date, today = new Date()): BookingAvailability {
-  const target = startOfDay(day);
-  if (target < startOfDay(today) || target.getDay() === 0) return "closed";
+function getBaseAvailability(target: Date, now: Date): BookingAvailability {
+  if (target < startOfDay(now) || target.getDay() === 0) return "closed";
 
   const cycle = target.getDate() % 7;
   if (cycle === 0 || cycle === 5) return "full";
@@ -18,13 +19,33 @@ export function getBookingAvailability(day: Date, today = new Date()): BookingAv
   return "available";
 }
 
-export function getAvailableTimeSlots(day: Date, today = new Date()): readonly string[] {
-  const status = getBookingAvailability(day, today);
-  if (status === "closed" || status === "full") return [];
-  if (status === "available") return bookingTimeSlots;
+function isUpcoming(slot: string, target: Date, now: Date) {
+  const [hours, minutes] = slot.split(":").map(Number);
+  const start = new Date(target);
+  start.setHours(hours, minutes, 0, 0);
+  return start > now;
+}
 
-  const offset = day.getDate() % 3;
-  return bookingTimeSlots.filter((_, index) => index % 3 === offset).slice(0, 2);
+export function getAvailableTimeSlots(day: Date, now = new Date()): readonly string[] {
+  const target = startOfDay(day);
+  const status = getBaseAvailability(target, now);
+  if (status === "closed" || status === "full") return [];
+
+  const offset = target.getDate() % 3;
+  const slots = status === "available"
+    ? bookingTimeSlots
+    : bookingTimeSlots.filter((_, index) => index % 3 === offset).slice(0, LIMITED_SLOT_COUNT);
+  return slots.filter((slot) => isUpcoming(slot, target, now));
+}
+
+/** 当日は残り枠から状態を決め、カレンダーの記号と選べる時間を一致させる。 */
+export function getBookingAvailability(day: Date, now = new Date()): BookingAvailability {
+  const status = getBaseAvailability(startOfDay(day), now);
+  if (status === "closed" || status === "full") return status;
+
+  const remaining = getAvailableTimeSlots(day, now).length;
+  if (remaining === 0) return "closed";
+  return remaining <= LIMITED_SLOT_COUNT ? "limited" : "available";
 }
 
 export function getAvailabilitySymbol(status: BookingAvailability) {

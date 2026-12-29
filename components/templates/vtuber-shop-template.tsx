@@ -3,8 +3,11 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Sparkles, X } from "lucide-react";
+import { Phrases } from "@/components/atoms/phrases";
 import { ReliableLink } from "@/components/atoms/reliable-link";
 import { cartItemCount, cartSubtotal, updateCart, type CartLine, type ShopProduct } from "@/lib/vtuber-cart";
+import { ModalDrawer } from "@/components/molecules/modal-drawer";
+import { trackEvent } from "@/lib/analytics";
 import styles from "@/app/showcase.module.css";
 
 const products: ShopProduct[] = [
@@ -25,7 +28,7 @@ export function VtuberShopTemplate() {
 
   const change = (product: ShopProduct, delta: number) => {
     setCart((current) => updateCart(current, product, delta));
-    if (delta > 0) setCartOpen(true);
+    if (delta > 0) { trackEvent("add_to_cart"); setCartOpen(true); }
   };
 
   return <main className={`${styles.demoPage} ${styles.vtuberPage}`}>
@@ -53,13 +56,13 @@ export function VtuberShopTemplate() {
       </article>)}</div>
     </section>
 
-    <section className={styles.vtuberCaseNote}><Sparkles/><div><small>DESIGN NOTE</small><h2>ファンの「好き」を、<br/>迷わない購入体験へ。</h2></div><p>世界観を崩さない配色と大胆なタイポグラフィ、モバイルでも届く商品情報、常に確認できるカートを設計。決済直前までを操作できるポートフォリオです。</p></section>
+    <section className={styles.vtuberCaseNote}><Sparkles/><div><small>DESIGN NOTE</small><h2><Phrases parts={["ファンの", "「好き」を、"]}/><br/><Phrases parts={["迷わない", "購入体験へ。"]}/></h2></div><p>世界観を崩さない配色と大胆なタイポグラフィ、モバイルでも届く商品情報、常に確認できるカートを設計。決済直前までを操作できるポートフォリオです。</p></section>
 
-    {cartOpen && <div className={styles.cartBackdrop} onClick={()=>setCartOpen(false)}><aside className={styles.cartDrawer} onClick={(event)=>event.stopPropagation()} aria-label="ショッピングカート">
+    <ModalDrawer open={cartOpen} label="ショッピングカート" backdropClassName={styles.cartBackdrop} className={styles.cartDrawer} onClose={()=>setCartOpen(false)}>
       <div className={styles.cartHead}><div><small>YOUR CART</small><h2>{cartItemCount(cart)} ITEMS</h2></div><button onClick={()=>setCartOpen(false)} aria-label="カートを閉じる"><X/></button></div>
       <div className={styles.cartLines}>{cart.length===0?<p className={styles.emptyCart}>カートは空です。<br/>気になるグッズを追加してください。</p>:cart.map((line)=><div className={styles.cartLine} key={line.id}><div><small>{line.category}</small><strong>{line.name}</strong><span>¥{line.price.toLocaleString("ja-JP")}</span></div><div><button onClick={()=>change(line,-1)} aria-label={`${line.name}を1点減らす`}><Minus/></button><b>{line.quantity}</b><button onClick={()=>change(line,1)} aria-label={`${line.name}を1点増やす`}><Plus/></button></div></div>)}</div>
       <div className={styles.cartTotal}><span>SUBTOTAL</span><strong>¥{subtotal.toLocaleString("ja-JP")}</strong><p>送料・決済は含まれていません。</p><button disabled={!cart.length} onClick={()=>alert("ポートフォリオデモのため、実際の決済は行いません。")}>CHECKOUT DEMO <ArrowRight/></button></div>
-    </aside></div>}
+    </ModalDrawer>
     <footer className={styles.demoFooter}><span>© 2026 LUNA//VOID — FICTIONAL EC DEMO</span><ReliableLink href="/">PORTFOLIOへ戻る</ReliableLink></footer>
   </main>;
 }
