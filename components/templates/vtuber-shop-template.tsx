@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Sparkles, X } from "lucide-react";
+import { Phrases } from "@/components/atoms/phrases";
 import { ReliableLink } from "@/components/atoms/reliable-link";
 import { cartItemCount, cartSubtotal, updateCart, type CartLine, type ShopProduct } from "@/lib/vtuber-cart";
 import { ModalDrawer } from "@/components/molecules/modal-drawer";
@@ -55,7 +56,7 @@ export function VtuberShopTemplate() {
       </article>)}</div>
     </section>
 
-    <section className={styles.vtuberCaseNote}><Sparkles/><div><small>DESIGN NOTE</small><h2>ファンの「好き」を、<br/>迷わない購入体験へ。</h2></div><p>世界観を崩さない配色と大胆なタイポグラフィ、モバイルでも届く商品情報、常に確認できるカートを設計。決済直前までを操作できるポートフォリオです。</p></section>
+    <section className={styles.vtuberCaseNote}><Sparkles/><div><small>DESIGN NOTE</small><h2><Phrases parts={["ファンの", "「好き」を、"]}/><br/><Phrases parts={["迷わない", "購入体験へ。"]}/></h2></div><p>世界観を崩さない配色と大胆なタイポグラフィ、モバイルでも届く商品情報、常に確認できるカートを設計。決済直前までを操作できるポートフォリオです。</p></section>
 
     <ModalDrawer open={cartOpen} label="ショッピングカート" backdropClassName={styles.cartBackdrop} className={styles.cartDrawer} onClose={()=>setCartOpen(false)}>
       <div className={styles.cartHead}><div><small>YOUR CART</small><h2>{cartItemCount(cart)} ITEMS</h2></div><button onClick={()=>setCartOpen(false)} aria-label="カートを閉じる"><X/></button></div>

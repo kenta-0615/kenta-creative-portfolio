@@ -3,7 +3,7 @@ import { ReliableLink } from "@/components/atoms/reliable-link";
 import { ContactCta } from "@/components/organisms/contact-cta";
 import { SiteShell } from "@/components/templates/site-shell";
 import { serviceDetails } from "@/data/portfolio-content";
-import { createPageMetadata } from "@/lib/page-metadata";
+import { createPageMetadata, formatPriceInMan } from "@/lib/page-metadata";
 import styles from "../../info.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,7 +15,7 @@ export function generateStaticParams() { return serviceDetails.map(({ slug }) =>
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const service = findService(slug);
-  return service ? createPageMetadata({ title: service.title, description: service.lead, path: `/services/${slug}` }) : {};
+  return service ? createPageMetadata({ title: `${service.searchName}の料金・納期｜${formatPriceInMan(service.price)}`, description: service.description, path: `/services/${slug}` }) : {};
 }
 
 export default async function ServicePage({ params }: Props) {

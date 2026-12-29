@@ -20,12 +20,15 @@
 .career dd { margin: 0; font-weight: 700; white-space: nowrap; }
 
 .demos { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(28px, 4vw, 56px); }
+/* カード全体を押せるようにし、補助リンクだけは手前に出す */
+.demos article { position: relative; }
+.demos h3 a::after { content: ""; position: absolute; inset: 0; }
 .demos img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; outline: 1px solid var(--rule); }
 .demos h3 { margin-top: 18px; }
 .demos h3 a { text-decoration: none; }
 .demos article:hover h3 a { text-decoration: underline; text-decoration-color: var(--pencil); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .demos p { margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; }
-.demos p a { color: var(--pencil-ink); font-weight: 700; text-underline-offset: 4px; }
+.demos p a { position: relative; z-index: 1; display: inline-block; padding: 9px 0; color: var(--pencil-ink); font-weight: 700; text-underline-offset: 4px; }
 
 .tinted { background: var(--pencil-tint); }
 .process { margin: 0; padding: 0; list-style: none; counter-reset: step; }

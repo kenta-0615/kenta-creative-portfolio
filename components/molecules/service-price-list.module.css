@@ -1,7 +1,9 @@
 .list { margin: 0; padding: 0; list-style: none; }
-.list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--rule); }
+.list li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--rule); }
 .list a { font-size: 19px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--pencil); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.list a:hover { text-decoration-color: var(--ink); }
+/* 行全体を押せるようにする */
+.list a::after { content: ""; position: absolute; inset: 0; }
+.list li:hover a { text-decoration-color: var(--ink); }
 .price { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .list p { grid-column: 1 / -1; margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.8; }
-@media (max-width: 460px) { .list a, .price { font-size: 17px; } }
+@media (max-width: 460px) { .list li { grid-template-columns: 1fr; } }

@@ -18,7 +18,7 @@ export function generateStaticParams() { return works.map(({ slug }) => ({ slug 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const work = findWork(slug);
-  return work ? createPageMetadata({ title: `${work.title}｜制作事例`, description: work.summary, path: `/works/${slug}` }) : {};
+  return work ? createPageMetadata({ title: `${work.title}｜${work.industry}の制作事例`, description: `${work.summary}「${work.strategy[0]}」「${work.strategy[1]}」などの設計判断と、採用しなかった案、実装、テストの内容を紹介します。`, path: `/works/${slug}` }) : {};
 }
 
 export default async function WorkPage({ params }: Props) {
