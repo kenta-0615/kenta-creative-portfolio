@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import test from "node:test";
+import { parseEnv } from "node:util";
 
 const root = resolve(import.meta.dirname, "..");
-const forbiddenIdentity = /笠井|健太|Kenta|Kasai|KENTA|KASAI/;
+const envFile = resolve(root, ".env.local");
+const localEnv = existsSync(envFile) ? parseEnv(readFileSync(envFile, "utf8")) : {};
+// 非公開の名前はコードに書かず、.env.local の FORBIDDEN_IDENTITY（カンマ区切り）から読む。
+const forbiddenNames = (process.env.FORBIDDEN_IDENTITY ?? localEnv.FORBIDDEN_IDENTITY ?? "")
+  .split(",")
+  .map((name) => name.trim())
+  .filter(Boolean);
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
@@ -17,7 +24,9 @@ function sourceFiles(directory: string): string[] {
   });
 }
 
-test("public and private source does not expose the previous real name", () => {
+test("public and private source does not expose the previous real name", {
+  skip: forbiddenNames.length === 0 && "FORBIDDEN_IDENTITY が .env.local に未設定です",
+}, () => {
   const files = [
     ...sourceFiles(resolve(root, "app")),
     ...sourceFiles(resolve(root, "components")),
@@ -26,7 +35,9 @@ test("public and private source does not expose the previous real name", () => {
   ];
 
   for (const file of files) {
-    assert.doesNotMatch(readFileSync(file, "utf8"), forbiddenIdentity, file);
+    const source = readFileSync(file, "utf8");
+    // 失敗時の表示に名前そのものを出さない。
+    assert.ok(!forbiddenNames.some((name) => source.includes(name)), `${file} に非公開の名前が含まれています`);
   }
 });
 
